@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BaseSentinel — Tokenized-Stock Dislocation Agent on Base</title>
+<style>
+  :root { --bg:#0b0f14; --panel:#131a22; --line:#233041; --txt:#dbe4ee; --dim:#8fa3b8; --acc:#7ee787; --warn:#f0b429; --bad:#f47067; --blue:#0052ff; --blue2:#58a6ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif; background:var(--bg); color:var(--txt); }
+  header { padding:18px 22px 10px; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:12px; align-items:baseline; }
+  h1 { font-size:22px; margin:0; } h1 .eye { color:var(--blue2); }
+  .sub { color:var(--dim); }
+  .badge { padding:2px 9px; border-radius:20px; font-size:12px; border:1px solid var(--line); }
+  .badge.live { color:var(--acc); border-color:var(--acc); }
+  .badge.sample { color:var(--warn); border-color:var(--warn); }
+  .badge.shock { color:var(--bad); border-color:var(--bad); }
+  .badge.chain { color:#fff; background:var(--blue); border-color:var(--blue); }
+  .attribution { margin-left:auto; color:var(--dim); font-size:13px; }
+  .attribution b { color:var(--txt); }
+  .bar { padding:10px 22px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; border-bottom:1px solid var(--line); }
+  button { background:var(--panel); color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:7px 13px; cursor:pointer; font-size:13px; }
+  button:hover { border-color:var(--acc); }
+  button:disabled { opacity:.5; cursor:wait; }
+  main { display:grid; grid-template-columns: 1fr 430px; gap:0; }
+  @media (max-width: 1000px) { main { grid-template-columns: 1fr; } }
+  section { padding:14px 22px; }
+  h2 { font-size:15px; margin:6px 0 10px; color:var(--dim); text-transform:uppercase; letter-spacing:.06em; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:right; padding:6px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align:left; }
+  tr.stock { cursor:pointer; } tr.stock:hover td { background:#182230; }
+  tr.sel td { background:#1a2a1e; }
+  tr.dislocated td { background:#2a1a1a; }
+  tr.dislocated:hover td { background:#332020; }
+  .disl { font-weight:700; }
+  .disl.out { color:var(--bad); } .disl.watch { color:var(--warn); } .disl.ok { color:var(--acc); }
+  .status { font-size:11px; padding:1px 7px; border-radius:10px; border:1px solid var(--line); }
+  .s-DISLOCATED { color:var(--bad); border-color:var(--bad); } .s-WATCH { color:var(--warn); border-color:var(--warn); }
+  .s-ALIGNED { color:var(--acc); border-color:var(--acc); } .s-NO_DEX_VIEW, .s-NOT_CHECKED { color:var(--dim); }
+  .s-STALE_QUOTE { color:var(--dim); border-color:var(--dim); border-style:dashed; }
+  aside { border-left:1px solid var(--line); padding:14px 18px; min-height:60vh; }
+  .kv { display:flex; justify-content:space-between; gap:10px; padding:4px 0; border-bottom:1px dashed var(--line); font-size:13px; }
+  .kv b { text-align:right; }
+  .mono { font-family:ui-monospace,Menlo,monospace; font-size:11.5px; word-break:break-all; }
+  a { color:var(--blue2); }
+  .alert { border:1px solid var(--line); border-left:4px solid var(--warn); border-radius:6px; padding:8px 10px; margin:8px 0; background:var(--panel); font-size:13px; }
+  .alert.high { border-left-color:var(--bad); } .alert.info { border-left-color:var(--blue2); }
+  .alert .t { font-weight:700; } .alert time { color:var(--dim); font-size:12px; }
+  .brief { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px 14px; font-size:13px; overflow:auto; max-height:520px; white-space:pre-wrap; }
+  select { background:var(--panel); color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:6px; max-width:100%; }
+  .logline { font-size:12.5px; color:var(--dim); border-bottom:1px dashed var(--line); padding:5px 0; }
+  .logline b { color:var(--txt); }
+  .pos { color:var(--acc); } .neg { color:var(--bad); }
+  .lowconf { color:var(--warn); font-size:11px; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="eye">🛰️</span> BaseSentinel</h1>
+  <span class="badge chain">Built on Base · chain 8453</span>
+  <span class="sub">Tokenized-stock dislocation agent — Base DEX price vs CoinGecko aggregated price</span>
+  <span id="modeBadge" class="badge">…</span>
+  <span id="shockBadge" class="badge shock" style="display:none">SIMULATED SHOCK DATA</span>
+  <span class="attribution">Data by <b>CoinGecko API</b></span>
+</header>
+<div class="bar">
+  <button id="btnLive">↻ Run scan (live API)</button>
+  <button id="btnSample">Run scan (sample data)</button>
+  <button id="btnShock">⚠ Simulate dislocation shock</button>
+  <span class="sub" id="scanInfo">loading…</span>
+</div>
+<main>
+  <div>
+    <section>
+      <h2>Tokenized stocks on Base — dislocation board (threshold ±1.5%)</h2>
+      <table>
+        <thead><tr><th>#</th><th>Token</th><th>Aggregated</th><th>Base DEX</th><th>Dislocation</th><th>DEX venue</th><th>Liquidity / DEX vol 24h</th><th>Δ 24h</th><th>Status</th></tr></thead>
+        <tbody id="stockRows"><tr><td colspan="9">Scanning… (keyless live scans deep-check the top 24 by market cap and can take ~2 minutes)</td></tr></tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Alert / decision log</h2>
+      <div id="alerts"><span class="sub">No alerts yet.</span></div>
+      <h2 style="margin-top:18px">Agent cycle log</h2>
+      <div id="agentlog"></div>
+    </section>
+  </div>
+  <aside>
+    <h2>Token detail</h2>
+    <div id="detail"><span class="sub">Select a token from the board.</span></div>
+    <h2 style="margin-top:20px">Dislocation briefs</h2>
+    <select id="briefSel"></select>
+    <div class="brief" id="briefView" style="margin-top:10px"><span class="sub">Pick an archived brief.</span></div>
+  </aside>
+</main>
+<footer style="padding:12px 22px;border-top:1px solid var(--line)" class="sub">
+  BaseSentinel is an autonomous monitoring agent built on Base (chain id 8453) for the Base Stocks Maxxing
+  Builder Quest — Agentic Stock Finance track. It watches tokenized stocks issued on Base (Coinbase tokenized
+  stocks, Dinari dShares, Backed/bStocks) across Base DEXes (Aerodrome, Uniswap v3/v4 on Base, …).
+  Dislocation = (Base DEX price − CoinGecko aggregated price) / aggregated price. CoinGecko does not expose an official
+  underlying-equity reference price in these endpoints, so BaseSentinel compares against the aggregated token price only,
+  and makes no claim about rights in any underlying company. Monitoring only — not financial advice, no trades are placed.
+  Data by CoinGecko API.
+</footer>
+<script>
+const $ = (id) => document.getElementById(id);
+const fmtUsd = (v, dp=2) => v === null || v === undefined ? 'n/a' : '$' + Number(v).toLocaleString('en-US', { maximumFractionDigits: dp });
+const fmtPct = (v) => v === null || v === undefined ? 'n/a' : (v > 0 ? '+' : '') + Number(v).toFixed(2) + '%';
+let stocks = [], selected = null;
+
+async function loadAll() {
+  const [status, s, alerts, log, briefs] = await Promise.all([
+    fetch('/api/status').then(r => r.json()),
+    fetch('/api/stocks').then(r => r.json()),
+    fetch('/api/alerts').then(r => r.json()),
+    fetch('/api/agentlog').then(r => r.json()),
+    fetch('/api/briefs').then(r => r.json()),
+  ]);
+  const badge = $('modeBadge');
+  if (status.mode === 'live') { badge.textContent = '● LIVE DATA'; badge.className = 'badge live'; }
+  else if (status.mode === 'sample') { badge.textContent = '● SAMPLE DATA'; badge.className = 'badge sample'; }
+  else { badge.textContent = '…'; badge.className = 'badge'; }
+  $('shockBadge').style.display = status.simulated ? '' : 'none';
+  $('scanInfo').textContent = status.fetchedAt
+    ? `cycle ${status.cycle} · fetched ${new Date(status.fetchedAt).toLocaleString()} · universe ${status.stocks} · deep-checked ${status.checked} · dislocated ${status.dislocated} · plan ${status.plan}${status.scanning ? ' · scanning…' : ''}`
+    : 'no scan yet';
+  stocks = s.stocks || [];
+  renderTable(); renderAlerts(alerts); renderLog(log); renderBriefList(briefs);
+  if (selected) renderDetail(stocks.find(x => x.coinId === selected) || null);
+}
+
+function renderTable() {
+  const tb = $('stockRows');
+  if (!stocks.length) { tb.innerHTML = '<tr><td colspan="9">No data yet.</td></tr>'; return; }
+  tb.innerHTML = stocks.map((t, i) => {
+    const dex = t.dex && typeof t.dex === 'object' ? t.dex : null;
+    const dislCls = t.status === 'DISLOCATED' ? 'out' : t.status === 'WATCH' ? 'watch' : 'ok';
+    const liq = dex ? (dex.liquidityUsd !== null && dex.liquidityUsd !== undefined ? fmtUsd(dex.liquidityUsd, 0) + ' reserve' : fmtUsd(dex.dexVolume24hUsd, 0) + ' vol') : '—';
+    return `<tr class="stock ${t.status === 'DISLOCATED' ? 'dislocated' : ''} ${t.coinId === selected ? 'sel' : ''}" data-id="${t.coinId}">
+      <td>${i + 1}</td>
+      <td><b>${t.symbol}</b> <span class="sub">${t.issuer || ''}</span>${t.confidence === 'LOW' ? ' <span class="lowconf">thin DEX</span>' : ''}</td>
+      <td>${fmtUsd(t.aggPriceUsd)}</td>
+      <td>${dex ? fmtUsd(dex.dexPriceUsd) : '—'}</td>
+      <td class="disl ${dislCls}">${t.dislocationPct === null || t.dislocationPct === undefined ? '—' : fmtPct(t.dislocationPct)}</td>
+      <td>${dex ? dex.dexName : '—'}</td>
+      <td>${liq}</td>
+      <td class="${(t.change24hPct || 0) >= 0 ? 'pos' : 'neg'}">${fmtPct(t.change24hPct)}</td>
+      <td><span class="status s-${t.status}">${t.status.replace(/_/g, ' ')}</span></td>
+    </tr>`;
+  }).join('');
+  tb.querySelectorAll('tr.stock').forEach(tr => tr.addEventListener('click', () => {
+    selected = tr.dataset.id;
+    renderTable();
+    renderDetail(stocks.find(x => x.coinId === selected) || null);
+  }));
+}
+
+function renderDetail(t) {
+  const el = $('detail');
+  if (!t) { el.innerHTML = '<span class="sub">Select a token from the board.</span>'; return; }
+  const dex = t.dex && typeof t.dex === 'object' ? t.dex : null;
+  el.innerHTML = `
+    <div class="kv"><span>Token</span><b>${t.symbol} — ${t.name || ''}</b></div>
+    <div class="kv"><span>Issuer</span><b>${t.issuer || '—'}</b></div>
+    <div class="kv"><span>Chain</span><b>Base (8453)</b></div>
+    <div class="kv"><span>Status</span><b>${t.status.replace(/_/g, ' ')}${t.direction ? ' · ' + t.direction.replace(/_/g, ' ') : ''}</b></div>
+    <div class="kv"><span>Aggregated price (A)</span><b>${fmtUsd(t.aggPriceUsd)}</b></div>
+    <div class="kv"><span>Base DEX price (B)</span><b>${dex ? fmtUsd(dex.dexPriceUsd) : 'no DEX view'}</b></div>
+    <div class="kv"><span>Dislocation (B−A)/A</span><b>${fmtPct(t.dislocationPct)}</b></div>
+    <div class="kv"><span>DEX venue</span><b>${dex ? dex.dexName : '—'}</b></div>
+    <div class="kv"><span>DEX view source</span><b>${dex ? (dex.viewSource === 'onchain' ? 'CoinGecko Onchain API (Base)' : 'CoinGecko tickers') : '—'}</b></div>
+    <div class="kv"><span>Pool reserve</span><b>${dex && dex.liquidityUsd !== null && dex.liquidityUsd !== undefined ? fmtUsd(dex.liquidityUsd, 0) : 'n/a (keyless)'}</b></div>
+    <div class="kv"><span>DEX 24h volume</span><b>${dex ? fmtUsd(dex.dexVolume24hUsd, 0) : '—'}</b></div>
+    <div class="kv"><span>All-venue 24h volume</span><b>${fmtUsd(t.volume24hUsd, 0)}</b></div>
+    <div class="kv"><span>Market cap</span><b>${fmtUsd(t.marketCapUsd, 0)}</b></div>
+    <div class="kv"><span>24h change</span><b>${fmtPct(t.change24hPct)}</b></div>
+    ${dex && dex.poolAddress ? `<div class="kv"><span>Pool</span><b class="mono"><a href="https://www.geckoterminal.com/base/pools/${dex.poolAddress}" target="_blank" rel="noopener">${dex.poolAddress}</a></b></div>` : ''}
+    <div class="kv"><span>Base contract</span><b class="mono"><a href="https://basescan.org/token/${t.address}" target="_blank" rel="noopener">${t.address || '—'}</a></b></div>
+    <div class="kv"><span>CoinGecko id</span><b class="mono">${t.coinId}</b></div>
+    <p class="sub">Dislocation briefs for the most dislocated tokens are archived below and under <span class="mono">archive/briefs/</span>.</p>`;
+}
+
+function renderAlerts(alerts) {
+  const el = $('alerts');
+  if (!alerts.length) { el.innerHTML = '<span class="sub">No alerts yet.</span>'; return; }
+  el.innerHTML = alerts.map(a => `<div class="alert ${a.severity || ''}">
+    <span class="t">${a.type}</span> · ${a.symbol} ${a.simulated ? '<span class="badge shock">SIMULATED</span>' : ''} <time>${new Date(a.at).toLocaleString()}</time>
+    <div>${a.evidence}</div></div>`).join('');
+}
+
+function renderLog(log) {
+  $('agentlog').innerHTML = log.map(e => `<div class="logline"><b>Cycle ${e.cycle}</b> · ${new Date(e.at).toLocaleString()} · mode ${e.mode}${e.simulated ? ' · SIMULATED SHOCK' : ''} · universe ${e.universe} · checked ${e.checked} · dislocated ${e.dislocated} · alerts ${e.alerts}<br>${(e.decisions || []).map(d => '– ' + d).join('<br>')}</div>`).join('') || '<span class="sub">No cycles yet.</span>';
+}
+
+async function renderBriefList(briefs) {
+  const sel = $('briefSel');
+  const cur = sel.value;
+  sel.innerHTML = briefs.map(b => `<option value="${b.id}">${b.id}</option>`).join('');
+  if (briefs.length) {
+    sel.value = briefs.some(b => b.id === cur) ? cur : briefs[0].id;
+    await showBrief();
+  } else {
+    $('briefView').textContent = 'No briefs archived yet — briefs are written for tokens beyond the dislocation threshold.';
+  }
+}
+
+async function showBrief() {
+  const id = $('briefSel').value;
+  if (!id) return;
+  const md = await fetch('/api/briefs/' + encodeURIComponent(id)).then(r => r.text());
+  $('briefView').textContent = md;
+}
+
+async function scan(opts) {
+  for (const b of ['btnLive', 'btnSample', 'btnShock']) $(b).disabled = true;
+  $('scanInfo').textContent = 'scanning… (keyless live scans can take ~2 minutes)';
+  try {
+    const q = new URLSearchParams(opts).toString();
+    await fetch('/api/scan' + (q ? '?' + q : ''), { method: 'POST' });
+    await loadAll();
+  } finally {
+    for (const b of ['btnLive', 'btnSample', 'btnShock']) $(b).disabled = false;
+  }
+}
+
+$('btnLive').addEventListener('click', () => scan({}));
+$('btnSample').addEventListener('click', () => scan({ sample: '1' }));
+$('btnShock').addEventListener('click', () => scan({ shock: '1' }));
+$('briefSel').addEventListener('change', showBrief);
+loadAll();
+setInterval(loadAll, 60000);
+</script>
+</body>
+</html>

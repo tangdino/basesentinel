@@ -1,0 +1,1 @@
+{"description":"BaseSentinel — a tokenized-stock dislocation agent built on Base (chain id 8453). Data by CoinGecko API.","engines":{"node":">=20"},"name":"basesentinel","private":true,"scripts":{"agent":"node src/agent.js","agent:demo":"node src/agent.js --sample --cycles 2 --shock","start":"node src/server.js"},"type":"commonjs","version":"1.0.0"}

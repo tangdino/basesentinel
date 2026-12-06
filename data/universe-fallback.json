@@ -1,0 +1,248 @@
+{
+ "note": "Curated fallback universe for BaseSentinel. Captured from live CoinGecko data (categories tokenized-stock + dinari-ecosystem + bstocks-ecosystem, intersected with /coins/list platforms.base) on 2026-12-06. Used ONLY when live universe discovery fails; always labelled as fallback in the UI and logs. Full live discovery on 2026-12-06 found 263 tokenized-stock coins with a Base deployment; this file keeps the top 40 by market cap.",
+ "capturedAt": "2026-12-06",
+ "source": "CoinGecko API (live capture)",
+ "chain": "Base (chain id 8453)",
+ "tokens": [
+  {
+   "coinId": "nvidia-coinbase-tokenized-stock",
+   "symbol": "NVDAC",
+   "name": "NVIDIA (Coinbase Tokenized Stock)",
+   "address": "0xb20000000000000000000078ee7ce2fe4908108c"
+  },
+  {
+   "coinId": "alphabet-coinbase-tokenized-stock",
+   "symbol": "GOOGLC",
+   "name": "Alphabet (Coinbase Tokenized Stock)",
+   "address": "0xb2000000000000000000002d0ba3164cc74f58b7"
+  },
+  {
+   "coinId": "meta-coinbase-tokenized-stock",
+   "symbol": "METAC",
+   "name": "Meta (Coinbase Tokenized Stock)",
+   "address": "0xb2000000000000000000008bc8786b856e61707c"
+  },
+  {
+   "coinId": "backed-coinbase-global",
+   "symbol": "BCOIN",
+   "name": "Backed Coinbase Global",
+   "address": "0xbbcb0356bb9e6b3faa5cbf9e5f36185d53403ac9"
+  },
+  {
+   "coinId": "spacex-coinbase-tokenized-stock",
+   "symbol": "SPCXC",
+   "name": "SpaceX (Coinbase Tokenized Stock)",
+   "address": "0xb2000000000000000000007b9fcbd005511acbd5"
+  },
+  {
+   "coinId": "wisdomtree-floating-rate-treasury-fund-dinari-tokenized-etf",
+   "symbol": "USFR",
+   "name": "WisdomTree Floating Rate Treasury Fund (Dinari Tokenized ETF)",
+   "address": "0x9f6e2ea64d90f586779ef859ffce18c8fa2fa4f4"
+  },
+  {
+   "coinId": "amazon-coinbase-tokenized-stock",
+   "symbol": "AMZNC",
+   "name": "Amazon (Coinbase Tokenized Stock)",
+   "address": "0xb200000000000000000000d9192b6b456483c2e8"
+  },
+  {
+   "coinId": "tesla-coinbase-tokenized-stocks",
+   "symbol": "TSLAC",
+   "name": "Tesla (Coinbase Tokenized Stocks)",
+   "address": "0xb2000000000000000000001e800a7f5189430cd0"
+  },
+  {
+   "coinId": "nvidia-dinari-tokenized-stock",
+   "symbol": "NVDA",
+   "name": "NVIDIA (Dinari Tokenized Stock)",
+   "address": "0x92ecf64fdb76e60b76d78a29ad4bf9d38b7b1b97"
+  },
+  {
+   "coinId": "apple-coinbase-tokenized-stock",
+   "symbol": "AAPLC",
+   "name": "Apple (Coinbase Tokenized Stock)",
+   "address": "0xb200000000000000000000c2e324d24d7eecd1fb"
+  },
+  {
+   "coinId": "sandisk-coinbase-tokenized-stock",
+   "symbol": "SNDKC",
+   "name": "SanDisk (Coinbase Tokenized Stock)",
+   "address": "0xb200000000000000000000397293cb8cda9a10c5"
+  },
+  {
+   "coinId": "janus-henderson-aaa-clo-etf-dinari-tokenized-etf",
+   "symbol": "JAAA",
+   "name": "Janus Henderson AAA CLO ETF (Dinari Tokenized ETF)",
+   "address": "0x9e18093caf330b7aac61cf885909772dfb1cc566"
+  },
+  {
+   "coinId": "microstrategy-coinbase-tokenized-stock",
+   "symbol": "MSTRC",
+   "name": "MicroStrategy (Coinbase Tokenized Stock)",
+   "address": "0xb2000000000000000000004884b426556b92883d"
+  },
+  {
+   "coinId": "anthropic-pbc-coinbase-tokenized-stock",
+   "symbol": "ANTC",
+   "name": "Anthropic, PBC (Coinbase Tokenized Stock)",
+   "address": "0xb20000000000000000000016e38fd364d271ba28"
+  },
+  {
+   "coinId": "strive-series-a-preferred-dinari-tokenized-stock",
+   "symbol": "SATA",
+   "name": "Strive Series A Preferred (Dinari Tokenized Stock)",
+   "address": "0xc445d35f74f8cd24a596d4db8228840d0a938f6d"
+  },
+  {
+   "coinId": "microsoft-coinbase-tokenized-stock",
+   "symbol": "MSFTC",
+   "name": "Microsoft (Coinbase Tokenized Stock)",
+   "address": "0xb200000000000000000000ab99cfa739e253872b"
+  },
+  {
+   "coinId": "micron-technology-inc-coinbase-tokenized-stock",
+   "symbol": "MUC",
+   "name": "Micron Technology Inc. (Coinbase Tokenized Stock)",
+   "address": "0xb200000000000000000000fd2f87532b90095211"
+  },
+  {
+   "coinId": "strategy-stretch-preferred-dinari-tokenized-stock",
+   "symbol": "STRC",
+   "name": "Strategy Stretch Preferred (Dinari Tokenized Stock)",
+   "address": "0xca47fa9f4c55a8c2c83bfb872fd18d3c656795cf"
+  },
+  {
+   "coinId": "tesla-dinari-tokenized-stock",
+   "symbol": "TSLA",
+   "name": "Tesla (Dinari Tokenized Stock)",
+   "address": "0x74ed07d83999bc5db0ffd850da0a6bd782abd39c"
+  },
+  {
+   "coinId": "strategy-dinari-tokenized-stock",
+   "symbol": "MSTR",
+   "name": "Strategy (Dinari Tokenized Stock)",
+   "address": "0x5de98c65a9a3c414550e6663666bc725c23c2e7b"
+  },
+  {
+   "coinId": "alphabet-dinari-tokenized-stock",
+   "symbol": "GOOGL",
+   "name": "Alphabet (Dinari Tokenized Stock)",
+   "address": "0x1a4dfa04a5c8f85ecad6ffd3c211051f8a43e280"
+  },
+  {
+   "coinId": "state-street-spdr-s-p-500-etf-trust-dinari-tokenized-etf",
+   "symbol": "SPY",
+   "name": "State Street SPDR S&P 500 ETF Trust (Dinari Tokenized ETF)",
+   "address": "0x8a768ef1d44939e2c6e36b83a948295962d6f795"
+  },
+  {
+   "coinId": "vanguard-s-p-500-etf-dinari-tokenized-etf",
+   "symbol": "VOO",
+   "name": "Vanguard S&P 500 ETF (Dinari Tokenized ETF)",
+   "address": "0x44c09017f0480d461252b5dbc9b126363388bfd9"
+  },
+  {
+   "coinId": "strive-dinari-tokenized-stock",
+   "symbol": "ASST",
+   "name": "Strive (Dinari Tokenized Stock)",
+   "address": "0xcc7cef3de42be48110e1fb753e4a314cf6a574f2"
+  },
+  {
+   "coinId": "apple-dinari-tokenized-stock",
+   "symbol": "AAPL",
+   "name": "Apple (Dinari Tokenized Stock)",
+   "address": "0x41f7a63713e76c0ab800be03bae9f17b8a356348"
+  },
+  {
+   "coinId": "sp-funds-s-p-500-sharia-etf-dinari-tokenized-etf",
+   "symbol": "SPUS",
+   "name": "SP Funds S&P 500 Sharia ETF (Dinari Tokenized ETF)",
+   "address": "0x69fe3ee4f41e85a5431bb95bbe897f967845e5aa"
+  },
+  {
+   "coinId": "microsoft-dinari-tokenized-stock",
+   "symbol": "MSFT",
+   "name": "Microsoft (Dinari Tokenized Stock)",
+   "address": "0xf9011e88d8f1b5bb9b1f0b3bd604d250cf114afb"
+  },
+  {
+   "coinId": "ishares-gold-trust-dinari-tokenized-etf",
+   "symbol": "IAU",
+   "name": "iShares Gold Trust (Dinari Tokenized ETF)",
+   "address": "0xe6cf0d54079bfb0e441c1ef37e69a234e9e4e4c0"
+  },
+  {
+   "coinId": "broadcom-dinari-tokenized-stock",
+   "symbol": "AVGO",
+   "name": "Broadcom (Dinari Tokenized Stock)",
+   "address": "0x0f6c508ef7257c4b99bd1bc8aef750da64840813"
+  },
+  {
+   "coinId": "advanced-micro-devices-dinari-tokenized-stock",
+   "symbol": "AMD",
+   "name": "Advanced Micro Devices (Dinari Tokenized Stock)",
+   "address": "0xaaf450456949eb5fc77987f619653e77383a8170"
+  },
+  {
+   "coinId": "abrdn-physical-silver-etf-dinari-tokenized-etf",
+   "symbol": "SIVR",
+   "name": "abrdn Physical Silver ETF (Dinari Tokenized ETF)",
+   "address": "0x2b98ba07619c3ee14854983a83fe1f0aecff19c8"
+  },
+  {
+   "coinId": "nike-dinari-tokenized-stock",
+   "symbol": "NKE",
+   "name": "Nike (Dinari Tokenized Stock)",
+   "address": "0xefa88fbe28d4f59d1449f1f33e09c9f90ba68a3f"
+  },
+  {
+   "coinId": "amazon-dinari-tokenized-stock",
+   "symbol": "AMZN",
+   "name": "Amazon (Dinari Tokenized Stock)",
+   "address": "0xf393d07e6ca9818a601055b4bb3c48a5bb98e701"
+  },
+  {
+   "coinId": "meta-platforms-dinari-tokenized-stock",
+   "symbol": "META",
+   "name": "Meta Platforms (Dinari Tokenized Stock)",
+   "address": "0xf6e697f80a2c0c77e9c896a23542efab2f0d16df"
+  },
+  {
+   "coinId": "invesco-qqq-trust-series-1-dinari-tokenized-etf",
+   "symbol": "QQQ",
+   "name": "Invesco QQQ Trust, Series 1 (Dinari Tokenized ETF)",
+   "address": "0x0d404bc1a63f7fb5c0500772dc3c3d5444cafa3a"
+  },
+  {
+   "coinId": "grayscale-ethereum-staking-etf-dinari-tokenized-etf",
+   "symbol": "ETHE",
+   "name": "Grayscale Ethereum Staking ETF (Dinari Tokenized ETF)",
+   "address": "0x5aa9bd9364cc3644bb7f35f092283dae7fd17e11"
+  },
+  {
+   "coinId": "intel-dinari-tokenized-stock",
+   "symbol": "INTC",
+   "name": "Intel (Dinari Tokenized Stock)",
+   "address": "0x86820324b526cd5d389c75a6cab31a3406bdd934"
+  },
+  {
+   "coinId": "ero-copper-dinari-tokenized-stock",
+   "symbol": "ERO",
+   "name": "Ero Copper (Dinari Tokenized Stock)",
+   "address": "0xba921e840fb60adb0f92b2a977427fe8e5dd208c"
+  },
+  {
+   "coinId": "sp-funds-s-p-global-technology-etf-dinari-tokenized-etf",
+   "symbol": "SPTE",
+   "name": "SP Funds S&P Global Technology ETF (Dinari Tokenized ETF)",
+   "address": "0xb0169ad580aa888467bbac4a4b650812dee74939"
+  },
+  {
+   "coinId": "sp-funds-s-p-world-ex-us-etf-dinari-tokenized-etf",
+   "symbol": "SPWO",
+   "name": "SP Funds S&P World (ex-US) ETF (Dinari Tokenized ETF)",
+   "address": "0x1bc7cd640fba3d157f152665b7bf5cbe4a50d26a"
+  }
+ ]
+}
